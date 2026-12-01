@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101314"><title>외상 기사 — 빌린 힘에는 대가가 따른다</title><meta name="description" content="위기를 넘기기 위해 힘을 빌려라. 직접 베고, 계약 대시로 돌파하라. 네 개의 전장, 일반 6분과 극한 12분의 생존 액션 외상 기사."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="relic-ui.css"><link rel="stylesheet" href="armory-ui.css"></head>
+<body>
+<main id="app">
+ <div id="loading"><span class="small-caps">DEBT KNIGHT</span><p>성채의 문을 여는 중…</p></div>
+ <section id="home" class="screen title-screen hidden" aria-label="외상 기사 시작 화면">
+  <div class="home-art"></div><div class="home-shade"></div><div class="title-grain"></div>
+  <div class="title-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="home-header"><a class="wordmark" href="#">DK<span>DEBT KNIGHT</span></a><div class="header-tools"><span class="version">CHRONICLES OF THE BORROWED</span><button class="icon-button" id="home-settings" aria-label="소리 설정">♫</button></div></header>
+  <div class="title-rule" aria-hidden="true"></div>
+  <div class="home-content">
+   <div class="eyebrow"><span></span>빌린 힘에는 대가가 따른다</div>
+   <div class="title-en">금지된 계약의 서</div>
+   <h1><img class="title-logo" src="assets/ui/title-logo.png" alt="외상 기사"></h1>
+   <p class="intro">빌린 힘의 대가를 견뎌라.</p>
+   <div class="start-actions"><button id="start" class="title-start"><span class="start-icon"><img src="assets/ui/relics/greed.png" alt=""></span><span>게임 시작</span><b>→</b></button><button id="howto" class="text-button">플레이 방법 <span>?</span></button></div>
+   <div id="best-home" class="best-line"></div>
+  </div>
+  <aside class="title-seal" aria-hidden="true"><div class="seal-orbit"></div><span>✦</span><small>THE DEBT MUST BE PAID</small></aside>
+  <div class="title-chapter"><span>PROLOGUE /</span><p>문이 닫혀도,<br>계약은 끝나지 않는다.</p></div>
+  <footer class="home-footer"><span>WASD / 방향키 이동 <i>·</i> 누른 채 공격 <i>·</i> SPACE / 우클릭 계약 대시</span><span>4개의 전장 <i>·</i> 일반 6분 / 극한 12분</span></footer>
+ </section>
+ <section id="map-selection" class="screen selection-screen hidden" aria-label="맵 선택">
+  <div class="selection-atmosphere"></div>
+  <header class="selection-header"><button id="selection-back" class="back-link"><span>←</span> 시작 화면</button><span class="selection-wordmark">DK <i>계약의 지도</i></span><span class="selection-step">01 <i>/</i> 전장 선택</span></header>
+  <div class="map-overview">
+   <div class="selection-heading"><div class="eyebrow"><span></span>네 갈래의 계약</div><h2>전장 선택</h2><p>발을 들이는 순간, 새로운 계약이 시작됩니다.</p></div>
+   <div class="map-grid" id="map-grid" role="group" aria-label="전장 네 곳"></div>
+   <div class="selection-footnote"><span>✦</span> 전장을 선택하면 계약의 내용을 확인할 수 있습니다.</div>
+  </div>
+  <aside id="map-detail" class="map-detail" aria-label="선택한 맵의 정보" aria-hidden="true" inert>
+   <div class="detail-scroll">
+    <div class="detail-art-wrap"><img id="detail-art" alt=""><div class="detail-art-shade"></div><button id="detail-close" class="detail-close" aria-label="맵 정보 닫기">×</button><span id="detail-index" class="detail-index">01</span></div>
+    <div class="detail-copy"><span id="detail-en" class="small-caps"></span><h2 id="detail-title" tabindex="-1"></h2><p id="detail-quote" class="detail-quote"></p><p id="detail-description"></p>
+     <div class="detail-facts"><div><span>전장</span><b id="detail-biome"></b></div><div><span>맵 규모</span><b>넓은 전장</b></div><div><span>보스 출현</span><b>2분마다</b></div></div>
+     <div class="detail-section"><span class="detail-label">전장의 풍경</span><p id="detail-environment"></p></div>
+     <div class="detail-section"><span class="detail-label">깨어나는 수호자들</span><div id="detail-enemies" class="enemy-roster"></div><p class="elite-note">시간이 흐르면 추적자·중갑병과 더 강한 계약의 수호자가 합류합니다.</p></div>
+     <div class="field-note"><span>기사의 기록</span><p id="detail-tip"></p></div>
+     <p id="detail-record" class="detail-record"></p>
+    </div>
+   </div>
+   <div class="departure-panel"><div class="departure-heading"><span>계약의 길이</span><small>일반 · 극한</small></div>
+    <div id="difficulty-options" class="difficulty-options" role="radiogroup" aria-label="난이도 선택">
+     <button id="difficulty-normal" class="difficulty-option selected" type="button" role="radio" aria-checked="true"><span>일반</span><b>06:00</b></button>
+     <button id="difficulty-extreme" class="difficulty-option" type="button" role="radio" aria-checked="false" tabindex="-1"><span>극한</span><b>12:00</b></button>
+    </div>
+    <p class="difficulty-note">일반 최종 보스 6분 · 극한 최종 보스 12분</p>
+    <button id="launch-map" class="launch-map"><span>출정 <small id="departure-label">일반 · 6분</small></span><b>→</b></button>
+   </div>
+  </aside>
+ </section>
+ <section id="game" class="hidden">
+  <div class="game-topline"><a class="wordmark" href="#" id="game-logo">DK<span>외상 기사</span></a><span class="run-name">성채 내부 <i>/</i> 탈출 작전</span><button id="pause-button" class="icon-button" aria-label="일시정지">Ⅱ</button></div>
+  <div id="arena-wrap"><canvas id="arena" width="1280" height="720" aria-label="외상 기사 게임 화면"></canvas>
+   <div class="hud-top">
+    <div class="health-panel"><div class="loadout-hud"><div><span class="slot-label">무기</span><div id="weapon-slots" class="loadout-slots"></div></div><div><span class="slot-label">스탯</span><div id="stat-slots" class="loadout-slots"></div></div></div><div class="hud-label"><span>체력</span><b id="hp-label">100 / 100</b></div><div class="meter health"><i id="hp-fill"></i></div><div class="level-badge">LV.<b id="level-label">1</b><span id="kill-label">0 처치</span></div></div>
+    <div class="time-panel"><span id="phase-label">성채에서 살아남으세요</span><b id="timer">00:00 <small>/ 06:00</small></b></div>
+    <div class="debt-panel"><div class="debt-heading"><span class="coin">◈</span><span>현재 빚</span><b id="debt-label">0</b></div><div class="debt-details"><span id="settle-label">정산까지 45초</span><b id="extra-label">추가 적 없음</b></div><div class="meter debt"><i id="debt-fill"></i></div></div>
+   </div>
+   <div id="coach" role="status"></div><div id="announcement" role="status"></div><div id="hint" class="hint"></div>
+   <div class="hud-bottom"><div class="combat-status-group"><b id="combat-status"></b><span id="seal-status"></span></div><div class="keyboard-hint">WASD <span>이동</span><i>·</i>왼쪽 누른 채 공격</div><button id="borrow-button" class="borrow"><span class="ability-icon"><img src="assets/ui/relics/greed.png" alt=""></span><span class="ability-text"><b>계약 대시 <kbd>SPACE</kbd></b><small id="borrow-caption">무적 돌진 · 지연 검격</small></span><span class="debt-cost">+ 빚 1</span><i id="cooldown-cover"></i></button><div class="wave-label" id="wave-label">첫 번째 공세</div></div>
+   <div class="xp-track"><i id="xp-fill"></i></div>
+   <div id="joystick"><div></div></div>
+  </div>
+  <div class="game-bottomline"><span id="build-summary">강화 효과를 선택해 전투 방식을 바꿔보세요.</span><span>ESC <i>일시정지</i></span></div>
+ </section>
+ <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div id="modal-card"></div></div>
+ <div id="toast" role="status"></div>
+</main>
+<script src="animation-rules.js"></script><script src="maps.js"></script><script src="world.js"></script><script src="armory.js"></script><script src="encounters.js"></script><script src="weapons.js"></script><script src="dash.js"></script><script src="bosses.js"></script><script src="core.js"></script><script src="animation-data.js"></script><script src="body-animation-data.js"></script><script src="scenery.js"></script><script src="pose-choreography.js"></script><script src="field-effects.js"></script><script src="weapon-motion.js"></script><script src="combat-motion.js"></script><script src="motion.js"></script><script src="sound-bank.js"></script><script src="audio.js"></script><script src="game.js"></script>
+</body></html>
+
